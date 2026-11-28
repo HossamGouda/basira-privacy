@@ -24,11 +24,11 @@
 <main>
   <header>
     <h1>Privacy Policy — Basira: Private AI Workspace</h1>
-    <p class="updated">Last updated: 2026-11-19</p>
+    <p class="updated">Last updated: 2026-11-28</p>
   </header>
 
   <h2>Overview</h2>
-  <p>Basira: Private AI Workspace ("Basira") is a local-first browser extension. This policy describes what data Basira handles, where it lives, and when anything leaves your device. The short version: <strong>Basira collects no analytics and stores your work in your own browser. Your content leaves your device only when you send it to the AI provider you choose (you review it before sending), when you ask for a web search (your search words go to a search engine), or when the browsing agent, in a task you started, searches Google and opens pages. Without a click, Basira makes two kinds of network request: it asks the provider you configured for its list of models, and it reads again, on a timer you can turn off, the pages you chose to watch.</strong></p>
+  <p>Basira: Private AI Workspace ("Basira") is a local-first browser extension. This policy describes what data Basira handles, where it lives, and when anything leaves your device. The short version: <strong>Basira collects no analytics and stores your work in your own browser. Your content leaves your device only when you send it to the AI provider you choose (you review it before sending), when you ask for a web search (your search words go to a search engine), or when the browsing agent, in a task you started, searches Google, opens pages, or calls a tool on an MCP server you let it use. Without a click, Basira makes two kinds of network request: it asks the provider you configured for its list of models, and it reads again, on a timer you can turn off, the pages you chose to watch.</strong></p>
 
   <h2>What Data We Collect</h2>
   <p>Basira does not collect data about you. There is no account, no analytics, no telemetry, no cookies, and no third-party tracking of any kind.</p>
@@ -42,6 +42,7 @@
     <li>Smart Scrape recipes (selectors and column names for a site) and keyword lists</li>
     <li>Watched pages: the address, your settings for it, the text of the page as last read (to compare with), and the changes found in the last 35 days</li>
     <li>Custom endpoints you save (a name, an address, a model, and a key if you enter one)</li>
+    <li>MCP servers you save (a name, an address, a token if you enter one, and the list of tools the server offered, with the ones you turned on)</li>
     <li>Models you download for on-device features</li>
   </ul>
   <p>Data Basira handles <strong>transiently in memory</strong> while you work:</p>
@@ -60,6 +61,7 @@
   </ul>
   <p>Supported providers: OpenAI, Google Gemini, Anthropic Claude, OpenRouter, DeepSeek, and local/custom endpoints via Ollama or a base URL you set. Each provider processes your requests under its own privacy policy, which we encourage you to review.</p>
   <p>A custom endpoint is any OpenAI-compatible service or local server whose address you save in Settings. Requests to it carry your prompt, the context you attached and the key you saved for that endpoint (if any), and go only to that address. Basira names the host before you save it and in the route line before you send.</p>
+  <p>An MCP server you save in Settings is contacted only at the address you saved (Basira names the host before you save it): when you press Connect or Refresh, which asks for the server's list of tools and carries none of your content, and when the agent calls one of its tools. The agent can call a tool only on a server you let it use, and only a tool you turned on. Such a call carries the arguments the agent wrote, which can include what the task read on web pages, and waits for your Approve or Deny with the arguments shown, unless the server marks the tool read-only and you turned on "Run without asking" for it. The tool's answer goes to the agent's AI provider with the rest of the task. Every request carries the token you saved for that address (if any). Basira does not keep the arguments or answers after the task, except where the agent's answer in the chat repeats them.</p>
   <p>The writing shortcut on web pages (<code>Alt+B</code>) sends the text you selected, or the text of the field you are in (up to 8,000 characters), to your configured provider when you pick an action in its panel, and not before. It does not read password fields.</p>
   <p>A recording or audio file you transcribe is sent to OpenAI or Google Gemini when that is the provider you chat with (the dialog names it before you start); with any other provider it is transcribed on your device. Dictation in the chat is always transcribed on your device.</p>
   <p>Other network requests Basira makes (none goes to us; we have no servers):</p>
@@ -73,7 +75,7 @@
   </ul>
 
   <h2>Third-Party Services</h2>
-  <p>Basira itself uses no analytics platforms, no crash reporting, and no hosted fonts or scripts. Everything in the extension package runs locally. Three features reach a third party other than your AI provider, as described above: web search sends your search words to DuckDuckGo or Google, the browsing agent searches Google with words taken from the task you gave it, and model downloads come from Hugging Face.</p>
+  <p>Basira itself uses no analytics platforms, no crash reporting, and no hosted fonts or scripts. Everything in the extension package runs locally. Three features reach a third party other than your AI provider, as described above: web search sends your search words to DuckDuckGo or Google, the browsing agent searches Google with words taken from the task you gave it, and model downloads come from Hugging Face. An MCP server you save is contacted only at the address you gave it, as described above; whoever runs that server receives what is sent there.</p>
   <p>The AI providers you optionally connect to are independent third parties. When you send a request, that provider receives the request content as described above.</p>
 
   <h2>Data Sharing and Selling</h2>
@@ -93,6 +95,7 @@
     <li>Optical character recognition (OCR) runs entirely on your device.</li>
     <li>Four optional features run AI models entirely on your device: semantic Vault search, on-device chat models, on-device text-to-speech models, and on-device speech to text (transcribing audio, and dictation in the chat). For each model you choose, the extension downloads its files (data, not code; between about 75 MB and about 1.3 GB depending on the model) once from Hugging Face (huggingface.co) when you click its download button. That request, like any download, exposes your IP address to Hugging Face; it contains none of your content. Nothing is downloaded before you click, and what you search, write, save, say, or have read aloud is never sent anywhere by these features. Dictation puts the text in the message box; it is sent only if you press Send.</li>
     <li>A key saved for a custom endpoint is stored together with that endpoint's address and is sent only to that address.</li>
+    <li>A token saved for an MCP server is stored together with that server's address and is sent only to that address.</li>
   </ul>
 
   <h2>Children's Privacy</h2>
